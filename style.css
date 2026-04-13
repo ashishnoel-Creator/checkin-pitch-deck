@@ -1,0 +1,861 @@
+/* --- Global Styles & Resets --- */
+:root {
+    --bg-color: #F8F5F2;
+    --text-dark: #333333;
+    --heading-dark: #5C3A21;
+    --accent-primary: #E2725B;
+    --highlight-yellow: #FFD43B;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --text-on-glass: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Satoshi', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* --- Branding Bar & Shuffling Icons --- */
+.branding-bar {
+    position: fixed;
+    top: 25px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 100;
+}
+.logo-text {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--text-on-glass);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.shuffling-icons {
+    position: relative;
+    width: 28px;
+    height: 28px;
+}
+.icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    color: var(--text-on-glass);
+    stroke-width: 2;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+.icon.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Pitch Deck & Slide Structure --- */
+.pitch-deck {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.slide-container {
+    height: 100%;
+    /*width: calc(100vw * 5); /* 5 slides, each 100vw */
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.slide {
+    height: 100%;
+    /*width: 100vw; /* Each slide takes full viewport width */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 40px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#slide-1 { background-image: url('slide1-bg.jpg'); }
+#slide-2 { background-image: url('slide2-bg.jpg'); }
+#slide-3 { background-image: url('slide3-bg.jpg'); }
+#slide-4 { background-image: url('slide4-bg.jpg'); }
+#slide-5 { background-image: url('slide5-bg.jpg'); }
+#slide-6 { background-image: url('slide6-bg.jpg'); }
+#slide-7 { background-image: url('slide7-bg.jpg'); } 
+#slide-8 { background-image: url('slide8-bg.jpg'); } 
+#slide-9 { background-image: url('slide9-bg.jpg'); }
+.slide-content {
+    width: 100%;
+    max-width: 950px;
+}
+
+.glass-card {
+    background: rgba(40, 42, 54, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 40px 50px;
+    text-align: center;
+}
+
+#title-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--text-on-glass);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.highlight {
+    font-weight: 700;
+    color: var(--highlight-yellow);
+}
+
+/* --- Slide 2 Styles --- */
+#slide-2 .glass-card {
+    /* This specifically targets the card on slide 2 */
+    text-align: left; /* Overrides the global center alignment for this slide */
+}
+.problem-header { margin-bottom: 30px; }
+.problem-header h2 { font-size: 2rem; color: var(--text-on-glass); margin-bottom: 5px; }
+.problem-header p { font-size: 1rem; color: var(--text-on-glass); opacity: 0.8; }
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.problem-item { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; padding: 25px; text-align: left; color: var(--text-on-glass); cursor: pointer; transition: background 0.3s ease, transform 0.3s ease; font-family: 'Satoshi', sans-serif; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 20px; }
+.problem-item:hover { background: rgba(0, 0, 0, 0.4); transform: scale(1.03); }
+.problem-text-content { display: flex; flex-direction: column; justify-content: center; gap: 15px; flex-grow: 1; }
+.problem-title { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.problem-cta { font-size: 0.9rem; font-weight: 500; opacity: 0.7; }
+.problem-image { width: 100px; height: 100px; border-radius: 12px; overflow: hidden; background-color: rgba(255, 255, 255, 0.05); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); flex-shrink: 0; }
+.problem-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* --- Slide 3 Styles --- */
+.solution-header { text-align: center; margin-bottom: 40px; }
+.solution-header h2 { font-size: 2.2rem; font-weight: 700; color: var(--text-on-glass); }
+.solution-pillars { display: flex; justify-content: space-around; gap: 30px; }
+.pillar { flex-basis: 48%; text-align: center; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; padding: 30px; cursor: pointer; transition: background 0.3s ease, transform 0.3s ease; }
+.pillar:hover { background: rgba(0, 0, 0, 0.4); transform: scale(1.03); }
+.pillar-icon { width: 50px; height: 50px; border-radius: 12px; background-color: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; }
+.pillar-icon svg { width: 28px; height: 28px; color: var(--highlight-yellow); }
+.pillar-title { font-size: 1.4rem; font-weight: 700; color: #FFFFFF; margin-bottom: 20px; }
+.pillar-keywords { list-style: none; padding: 0; color: #E0E0E0; }
+.pillar-keywords li { font-size: 1rem; line-height: 1.6; padding-left: 22px; position: relative; text-align: left; margin-bottom: 10px; }
+.pillar-keywords li::before { content: '✓'; color: var(--highlight-yellow); position: absolute; left: 0; font-weight: bold; }
+
+/* --- Slide 4 Styles --- */
+#slide-4 .glass-card {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+}
+.ecosystem-view { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 30px; width: 100%; height: 100%; position: absolute; top:0; left: 0; padding: 40px; }
+.ecosystem-view.active { display: flex; }
+.ecosystem-header { text-align: center; }
+.ecosystem-header h1 { font-size: 2.5rem; color: var(--text-on-glass); }
+.ecosystem-header h2 { font-size: 2.2rem; color: var(--text-on-glass); margin-bottom: 10px; }
+.ecosystem-header p { font-size: 1rem; color: var(--text-on-glass); opacity: 0.8; }
+.ecosystem-hubs { display: flex; gap: 25px; justify-content: center; align-items: center; margin-top: 20px; }
+.hub-card { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; width: 180px; height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--text-on-glass); font-family: 'Satoshi', sans-serif; cursor: pointer; transition: background 0.3s ease, transform 0.3s ease; }
+.hub-card.platform-hub { cursor: default; transform: scale(1.05); background: rgba(0,0,0,0.4); }
+.hub-card:not(.platform-hub):hover { background: rgba(0, 0, 0, 0.4); transform: translateY(-8px); }
+.hub-card svg { width: 32px; height: 32px; color: var(--highlight-yellow); }
+.hub-card span { font-size: 1.2rem; font-weight: 700; }
+.hub-card small { font-size: 0.8rem; opacity: 0.7; }
+.magic-statement { text-align: center; font-size: 0.9rem; max-width: 65%; opacity: 0.8; line-height: 1.5; color: var(--text-on-glass); margin-top: 20px;}
+.loop-view h3, #customer-loop-view h3, #venue-loop-view h3 {
+    font-size: 2.4rem;
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.18), 0 1.5px 0 #FFD43B;
+    margin-bottom: 28px;
+    background: linear-gradient(90deg, #FFD43B 0%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+.infographic-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; justify-items: center; }
+.infographic-grid .loop-item { width: 180px; height: 130px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 15px; gap: 8px; position: relative; cursor: help; }
+.infographic-grid .arrow {
+    font-size: 2rem;
+    color: var(--highlight-yellow);
+    opacity: 0.8;
+    animation: blink-arrow 1.2s infinite alternate;
+}
+
+@keyframes blink-arrow {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.loop-item svg { width: 28px; height: 28px; color: var(--highlight-yellow); }
+.loop-item strong { color: #FFF; font-weight: 700; }
+.tooltip { position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%); background-color: #000; color: #FFF; padding: 10px 15px; border-radius: 8px; font-size: 0.9rem; line-height: 1.4; width: 200px; text-align: center; z-index: 10; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, transform 0.3s ease; transform: translateX(-50%) translateY(5px); }
+.loop-item:hover .tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.slide-4-close-button { position: absolute; top: 20px; right: 20px; z-index: 1001; background: rgba(0,0,0,0.3); border: none; width: 36px; height: 36px; border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; color: white; transition: all 0.3s ease; }
+.slide-4-close-button.active { display: flex; }
+.slide-4-close-button:hover { background: rgba(0,0,0,0.6); transform: scale(1.1); }
+
+/* --- Styles for Slide 5: Market Opportunity --- */
+.market-header { text-align: center; margin-bottom: 40px; }
+.market-header h1 { font-size: 2.5rem; }
+.market-header h2 { font-size: 1.5rem; opacity: 0.9;}
+.market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.market-stat-card { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; padding: 25px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.market-stat-card svg { width: 36px; height: 36px; color: var(--highlight-yellow); }
+.market-stat-card strong { font-size: 1.8rem; color: #FFF; }
+.market-stat-card span { font-size: 1rem; color: #E0E0E0; line-height: 1.5; }
+
+/* --- Modal Styles --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(10, 10, 10, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.4s ease; }
+.modal-overlay.active { display: flex; opacity: 1; }
+.modal-content { background: linear-gradient(160deg, rgba(60, 62, 74, 0.5), rgba(40, 42, 54, 0.7)); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); width: 90%; max-width: 650px; position: relative; transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+.modal-overlay.active .modal-content { transform: scale(1); }
+.modal-close-button { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.3); border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; transition: background-color 0.2s ease; }
+.modal-close-button:hover { background: rgba(0,0,0,0.6); }
+.modal-image-container { width: 100%; height: 250px; border-radius: 24px 24px 0 0; overflow: hidden; }
+.modal-image-container img { width: 100%; height: 100%; object-fit: cover; }
+.modal-text-content { padding: 30px 35px; color: #E0E0E0; }
+.modal-title { font-size: 1.8rem; font-weight: 700; color: #FFFFFF; margin-bottom: 25px; }
+.modal-detail { margin-bottom: 20px; }
+.modal-detail h4 { font-size: 0.9rem; font-weight: 700; color: var(--highlight-yellow); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.modal-detail p { font-size: 1rem; line-height: 1.6; opacity: 0.9; }
+
+/* --- Bottom Navigation Bar Styles --- */
+.bottom-nav { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: rgba(40, 42, 54, 0.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; font-size: 14px; color: #E0E0E0; box-shadow: 0 4px 20px rgba(0,0,0,0.25); transition: all 0.4s ease-in-out; }
+.nav-button { background: transparent; border: none; cursor: pointer; font-family: 'Satoshi', sans-serif; color: #E0E0E0; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 5px; transition: all 0.3s ease; }
+.nav-button:hover { background-color: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+.next-button:hover { transform: translateX(3px); }
+.back-button:hover { transform: translateX(-3px); }
+.nav-button.hidden { opacity: 0; visibility: hidden; pointer-events: none; padding: 8px 0; width: 0; }
+.nav-center { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.divider { height: 20px; width: 1px; background-color: rgba(255, 255, 255, 0.2); margin: 0 10px; transition: all 0.3s ease-in-out; }
+.nav-button.hidden + .divider { width: 0; margin: 0; opacity: 0; }
+.slide-number { font-weight: 700; color: var(--highlight-yellow); }
+.slide-title { font-weight: 500; }
+.dots { display: flex; gap: 6px; align-items: center; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.25); transition: all 0.3s ease-in-out; }
+.dot.active { background-color: var(--highlight-yellow); transform: scale(1.1); }
+
+/* --- Slide Menu Styles --- */
+.slide-menu { position: fixed; bottom: 95px; left: 50%; background: rgba(40, 42, 54, 0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3); padding: 10px; opacity: 0; visibility: hidden; transform: translateX(-50%) translateY(10px); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); z-index: 100; }
+.slide-menu.active { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.slide-menu-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.slide-menu-item button { width: 100%; background: transparent; border: none; font-family: 'Satoshi', sans-serif; color: #E0E0E0; font-size: 1rem; padding: 12px 20px; cursor: pointer; text-align: left; border-radius: 12px; transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; display: flex; gap: 10px; }
+.slide-menu-item button:hover { background-color: rgba(255, 255, 255, 0.1); }
+.slide-menu-item.active-item button { color: #FFFFFF; font-weight: 700; }
+.slide-menu-item .slide-number { color: var(--highlight-yellow); font-weight: 700; }
+
+/* --- Styles for Slide 5: Market Opportunity --- */
+.market-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.market-header h1 {
+    font-size: 2.8rem; /* Slightly smaller to fit the line */
+    line-height: 1.2;
+}
+
+.market-header h2 {
+    font-size: 1.5rem;
+    opacity: 0.9;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.market-stat-card {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.market-stat-card svg {
+    width: 36px;
+    height: 36px;
+    color: var(--highlight-yellow);
+}
+
+.market-stat-card strong {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1;
+}
+
+.market-stat-card span {
+    font-size: 0.95rem;
+    color: #E0E0E0;
+    line-height: 1.5;
+    max-width: 250px;
+}
+/* --- Styles for Slide 6: Business Model --- */
+.biz-model-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.biz-model-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-on-glass);
+}
+.biz-model-header p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    color: var(--text-on-glass);
+}
+
+.biz-model-pillars {
+    display: flex;
+    gap: 30px;
+}
+
+.biz-pillar {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 30px;
+    flex-basis: 50%;
+}
+
+.biz-pillar-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+.biz-pillar-header svg {
+    width: 28px;
+    height: 28px;
+    color: var(--highlight-yellow);
+}
+
+.biz-pillar-header h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.biz-pillar p {
+    font-size: 1rem;
+    color: #E0E0E0;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.biz-pillar ul {
+    list-style: none;
+    padding-left: 0;
+    text-align: left;
+}
+
+.biz-pillar li {
+    font-size: 0.95rem;
+    color: #E0E0E0;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.biz-pillar li::before {
+    content: '✓';
+    color: var(--highlight-yellow);
+    position: absolute;
+    left: 0;
+}
+/* --- Styles for Slide 7: Competitive Advantage (REDESIGNED) --- */
+.competition-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.competition-header h2 {
+    font-size: 2.2rem;
+    color: var(--text-on-glass);
+}
+
+.matrix-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.matrix-button {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #E0E0E0;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.matrix-button:hover {
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px);
+}
+
+.feature-table-container {
+    background: rgba(0,0,0,0.15);
+    border-radius: 16px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-on-glass);
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+}
+
+th {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+th small {
+    font-size: 0.7rem;
+    font-weight: 400;
+    text-transform: none;
+    opacity: 0.7;
+    display: block;
+}
+
+td {
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: #FFF;
+}
+
+.icon-tick, .icon-partial, .icon-cross {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.icon-tick { color: #57F287; } /* Green */
+.icon-partial { color: #FAA61A; } /* Orange */
+.icon-cross { color: #ED4245; } /* Red */
+
+/* --- Styles for Quadrant Chart inside Modal --- */
+.modal-content .quadrant-chart-container {
+    padding: 20px;
+    color: var(--text-on-glass);
+}
+.modal-content .matrix-title {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FFF;
+    margin-bottom: 20px;
+}
+.modal-content .quadrant-chart {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr auto;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 12px;
+}
+.modal-content .y-axis {
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+    padding-right: 10px;
+    font-size: 0.7rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    opacity: 0.7;
+}
+.modal-content .x-axis {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 10px;
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+.modal-content .quadrant-grid {
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    width: 100%;
+    height: 350px;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.modal-content .quadrant {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.modal-content .competitor {
+    background: rgba(0,0,0,0.4);
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.modal-content #checkin-competitor {
+    background: var(--highlight-yellow);
+    color: #000;
+    font-weight: 700;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--highlight-yellow);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.modal-content #checkin-competitor svg { color: #000; width: 16px; height: 16px; }
+/* This class will hide the image container when showing a chart */
+.modal-overlay.chart-mode .modal-image-container {
+    display: none;
+}
+/* --- Styles for Slide 8: Go-To-Market --- */
+.gtm-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.gtm-header h2 {
+    font-size: 2.2rem;
+    color: var(--text-on-glass);
+}
+.gtm-header p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    color: var(--text-on-glass);
+}
+
+.gtm-container {
+    display: flex;
+    gap: 40px;
+}
+
+.gtm-strategy {
+    flex-basis: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.gtm-pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    text-align: left;
+}
+
+.gtm-pillar svg {
+    width: 28px;
+    height: 28px;
+    color: var(--highlight-yellow);
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.gtm-pillar h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FFF;
+    margin-bottom: 5px;
+}
+
+.gtm-pillar p {
+    font-size: 0.95rem;
+    color: #E0E0E0;
+    line-height: 1.5;
+}
+
+.gtm-traction {
+    flex-basis: 50%;
+    background: rgba(0,0,0,0.2);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.gtm-traction h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #FFF;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.gtm-traction ul {
+    list-style: none;
+    padding: 0;
+}
+
+.gtm-traction li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: #E0E0E0;
+    line-height: 1.5;
+}
+
+.gtm-traction li svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.traction-complete svg {
+    color: #57F287; /* Green for complete */
+}
+
+.traction-goal svg {
+    color: var(--highlight-yellow);
+}
+/* --- Styles for Slide 9: Roadmap (INTERACTIVE BUTTONS) --- */
+.roadmap-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.roadmap-header h2 {
+    font-size: 2.2rem;
+    color: var(--text-on-glass);
+}
+.roadmap-header p {
+    font-size: 1.1rem;
+    color: var(--text-on-glass);
+    opacity: 0.8;
+    margin-top: 5px;
+}
+.roadmap-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+    gap: 15px;
+}
+.roadmap-button {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #E0E0E0;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.roadmap-button b {
+    font-weight: 700;
+    color: #FFF;
+}
+.roadmap-button:hover {
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px);
+}
+
+/* --- Styles for Slide 10: The Checkin Stack (REDESIGNED) --- */
+#slide-10 {
+    background-image: url('slide10-bg.jpg');
+}
+
+.stack-card-container {
+    padding: 40px;
+}
+
+.stack-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.stack-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-on-glass);
+}
+.stack-header p {
+    font-size: 1.1rem;
+    color: var(--text-on-glass);
+    opacity: 0.8;
+}
+
+.stack-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.stack-visual-container {
+    perspective: 1500px; /* This creates the 3D space */
+}
+
+.checkin-stack {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    transform-style: preserve-3d;
+    transform: rotateX(60deg) rotateZ(-45deg); /* The isometric angle */
+    transition: transform 0.5s ease;
+}
+
+.checkin-stack:hover {
+    transform: rotateX(60deg) rotateZ(-45deg) scale(1.05); /* Subtle zoom on hover */
+}
+
+.stack-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+}
+
+.stack-layer:hover {
+    transform: translateZ(60px); /* Lifts the layer up on hover */
+}
+
+.layer-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Glassmorphism Effect */
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Layer positioning and colors */
+[data-layer="foundation"] { transform: translateZ(0px); }
+[data-layer="foundation"]:hover ~ [data-layer="social"] { transform: translateZ(80px) scale(0.95); }
+[data-layer="foundation"]:hover ~ [data-layer="monetization"] { transform: translateZ(120px) scale(0.9); }
+[data-layer="foundation"]:hover ~ [data-layer="ecosystem"] { transform: translateZ(160px) scale(0.85); }
+
+[data-layer="social"] { transform: translateZ(30px); }
+[data-layer="social"]:hover ~ [data-layer="monetization"] { transform: translateZ(120px) scale(0.9); }
+[data-layer="social"]:hover ~ [data-layer="ecosystem"] { transform: translateZ(160px) scale(0.85); }
+
+[data-layer="monetization"] { transform: translateZ(60px); }
+[data-layer="monetization"]:hover ~ [data-layer="ecosystem"] { transform: translateZ(160px) scale(0.85); }
+
+[data-layer="ecosystem"] { transform: translateZ(90px); }
+
+/* Details Panel on the side */
+.stack-details-panel {
+    flex-basis: 45%;
+    max-width: 400px;
+    text-align: left;
+    color: var(--text-on-glass);
+}
+.details-content {
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 250px;
+}
+.details-content h3 {
+    font-size: 1.6rem;
+    color: var(--highlight-yellow);
+    margin-bottom: 15px;
+}
+.details-content ul {
+    list-style: none;
+    padding: 0;
+}
+.details-content li {
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+.details-content li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--highlight-yellow);
+}
